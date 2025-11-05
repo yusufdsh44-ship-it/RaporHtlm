@@ -379,35 +379,197 @@ export default function Report() {
         <div className="mb-12 print-break-before">
           <SectionTitle
             number="5"
-            title="Çalışan İyi Oluşu: Ruh Sağlığı Taraması Sonuçları"
-            subtitle="Bütünsel sağlık göstergeleri"
+            title="Çalışan İyi Oluşu: Bütünsel Bir Yaklaşım"
+            subtitle="Psikolojik esenlik ve sağlık davranışları analizi"
           />
-          <ContentSection>
+          <ContentSection className="mb-6">
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Bu bütünsel sağlık göstergeleri, müdahalelerin sadece operasyonel değil, aynı zamanda destekleyici ve önleyici olması gerektiğini göstermektedir.
+              Operasyonel ve fiziksel koşulların ötesine geçerek, şimdi organizasyonumuzun bütünsel sağlığına odaklanıyoruz. Bu bölüm, çalışanlarımızın psikolojik esenliğini ve sağlık davranışlarını analiz ederek, sürdürülebilir bir performans için gereken destek mekanizmalarını ortaya koymaktadır.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-primary/5 border border-primary/20 p-6 rounded-lg">
-                <div className="flex items-center gap-3 mb-4">
-                  <Heart className="w-8 h-8 text-primary" />
-                  <h3 className="text-lg font-semibold">Psikolojik Sağlık</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  4 soruluk psikolojik sağlık taraması ile çalışanlarımızın ruh sağlığı durumu değerlendirilmiştir.
-                </p>
-              </div>
+            {/* 5.1 Mental Health */}
+            <div className="bg-warning/5 border-l-4 border-l-warning p-6 rounded-lg mb-8">
+              <div className="flex items-start gap-3 mb-4">
+                <Heart className="w-6 h-6 text-warning shrink-0 mt-1" />
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">5.1. Ruhsal Sağlık Taraması</h3>
+                  
+                  <div className="mb-6">
+                    <h4 className="font-semibold text-foreground mb-3">Metodoloji ve Ölçek</h4>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Personelin psikolojik esenlik düzeyini ölçmek için, klinik tarama araçları olan <strong>PHQ-2 (depresif duygu durumu)</strong> ve <strong>GAD-2 (genel kaygı bozukluğu)</strong> ölçeklerinden uyarlanan 4 soruluk bir tarama seti kullanılmıştır. Bu analizin amacı bir "tanı" koymak değil, hangi birimlerin psikolojik risk altında olduğunu ve bu riskin iş faktörleriyle ilişkisini tespit etmektir.
+                    </p>
+                  </div>
 
-              <div className="bg-primary/5 border border-primary/20 p-6 rounded-lg">
-                <div className="flex items-center gap-3 mb-4">
-                  <Heart className="w-8 h-8 text-primary" />
-                  <h3 className="text-lg font-semibold">Kurumsal Sağlık Göstergesi</h3>
+                  <div className="bg-warning/10 p-5 rounded-lg mb-6">
+                    <h4 className="font-semibold text-foreground mb-3">Sayısal Teşhis (Belediye Geneli)</h4>
+                    <div className="flex items-center gap-6 flex-wrap">
+                      <ScoreDisplay score={2.09} maxScore={4.00} label="Psikolojik Sağlık Taraması Ortalaması" size="lg" />
+                      <div className="flex-1 min-w-[250px]">
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Puanlama: <strong>1=İyi/Düşük Risk</strong>, <strong>4=Kötü/Yüksek Risk</strong>
+                        </p>
+                        <p className="text-foreground font-medium">
+                          Bu puan, "orta-düşük" bir genel risk seviyesine işaret etmektedir.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h4 className="font-semibold text-foreground mb-3">Sentez (İş Yükü ve Psikolojik Sağlık Korelasyonu)</h4>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    Analizler, personelin psikolojik sağlığını etkileyen en güçlü ilişkinin <strong>"İş Yükü Teması"</strong> ile olduğunu göstermektedir. Bu tema, sadece iş fazlalığını değil, aynı zamanda "duygusal zorlanma" ve "zor vatandaşlarla iletişim" gibi kritik faktörleri de içermektedir. Aşağıdaki tablo, en yüksek psikolojik risk altındaki müdürlüklerin, aynı zamanda en yüksek iş yüküne maruz kalan müdürlükler olduğunu kanıtlamaktadır:
+                  </p>
+
+                  <div className="overflow-x-auto rounded-lg border border-border">
+                    <table className="w-full" data-testid="table-mental-health">
+                      <thead className="bg-muted">
+                        <tr>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-left">Müdürlük Adı</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-center">Ruh Sağlığı (Stres) Puanı<br/>(Ort: 2.09)</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-center">İş Yükü Teması Puanı<br/>(Ters Kodlu Ort: 2.23)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        <tr className="bg-danger/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Fen İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">2.53</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Risk)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">1.79</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Yük)</span>
+                          </td>
+                        </tr>
+                        <tr className="bg-danger/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Veteriner İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">2.33</span>
+                            <span className="text-xs text-muted-foreground block">(Yüksek Risk)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">1.71</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Yük)</span>
+                          </td>
+                        </tr>
+                        <tr className="bg-danger/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">İmar ve Şehircilik</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">2.33</span>
+                            <span className="text-xs text-muted-foreground block">(Yüksek Risk)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">1.66</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Yük)</span>
+                          </td>
+                        </tr>
+                        <tr className="bg-warning/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Temizlik İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-warning">2.26</span>
+                            <span className="text-xs text-muted-foreground block">(Yüksek Risk)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="text-sm text-muted-foreground">Yüksek Yük</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  Sigara kullanım oranları ile genel sağlık durumu izlenmiştir.
-                </p>
               </div>
             </div>
+
+            {/* 5.2 Smoking */}
+            <div className="bg-danger/5 border-l-4 border-l-danger p-6 rounded-lg">
+              <div className="flex items-start gap-3 mb-4">
+                <AlertTriangle className="w-6 h-6 text-danger shrink-0 mt-1" />
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-foreground mb-2">5.2. Kurumsal Sağlık Göstergesi: Sigara Kullanımı</h3>
+                  
+                  <div className="bg-danger/10 p-5 rounded-lg mb-6">
+                    <h4 className="font-semibold text-foreground mb-3">Sayısal Teşhis (Belediye Geneli)</h4>
+                    <div className="flex items-center gap-6 flex-wrap">
+                      <div>
+                        <div className="text-5xl font-bold text-danger mb-2">%45.7</div>
+                        <p className="text-sm text-muted-foreground">572 kişi / 1251 katılımcı</p>
+                      </div>
+                      <div className="flex-1 min-w-[250px]">
+                        <p className="text-foreground font-medium">
+                          Kurum genelinde önemli bir halk sağlığı konusuna işaret etmektedir.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h4 className="font-semibold text-foreground mb-3">Müdürlük Vurgusu (Stresle İlişki)</h4>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    Yüksek sigara kullanım oranlarının, iş kaynaklı psikolojik zorluklarla bir başa çıkma mekanizması olabileceği güçlü bir hipotez olarak öne çıkmaktadır. Veriler, sigara kullanımının en yüksek olduğu müdürlüklerin, aynı zamanda en yüksek iş yükü ve strese sahip birimlerle örtüştüğünü göstermektedir:
+                  </p>
+
+                  <div className="overflow-x-auto rounded-lg border border-border">
+                    <table className="w-full" data-testid="table-smoking">
+                      <thead className="bg-muted">
+                        <tr>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-left">Müdürlük Adı</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-center">Sigara Kullanım Oranı (%)</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-center">Ruh Sağlığı (Stres) Puanı<br/>(1=İyi, 4=Kötü)</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-center">İş Yükü Puanı<br/>(1=İyi, 4=Kötü - Ters Kodlu)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        <tr className="bg-danger/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Fen İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger text-lg">%62.9</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">2.53</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Stres)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">1.79</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Yük)</span>
+                          </td>
+                        </tr>
+                        <tr className="bg-danger/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Veteriner İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger text-lg">%62.5</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">2.33</span>
+                            <span className="text-xs text-muted-foreground block">(Yüksek Stres)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-danger">1.71</span>
+                            <span className="text-xs text-muted-foreground block">(En Yüksek Yük)</span>
+                          </td>
+                        </tr>
+                        <tr className="bg-warning/10 hover-elevate">
+                          <td className="px-4 py-3 text-sm font-medium">Temizlik İşleri</td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-warning text-lg">%52.5</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="font-bold text-warning">2.26</span>
+                            <span className="text-xs text-muted-foreground block">(Yüksek Stres)</span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                            <span className="text-sm text-muted-foreground">Yüksek Yük</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-foreground font-medium mt-6 p-4 bg-primary/5 rounded-lg border-l-4 border-l-primary">
+              Bu bütünsel sağlık göstergeleri, müdahalelerin sadece operasyonel değil, aynı zamanda destekleyici ve önleyici olması gerektiğini göstermektedir. Analizimizi, kurumsal entegrasyonun bir diğer boyutu olan iletişim kanallarını inceleyerek tamamlayacağız.
+            </p>
           </ContentSection>
         </div>
 
