@@ -618,61 +618,69 @@ export default function Report() {
                 <h5 className="text-lg font-semibold text-foreground mb-4">Belediye Hesapları Genel Durum</h5>
                 
                 <div className="space-y-4">
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Instagram className="w-6 h-6 text-[#E4405F]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Instagram</div>
-                      <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#E4405F]">80.9%</div>
-                        <div className="text-sm text-muted-foreground">1014 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Instagram className="w-6 h-6 text-[#E4405F]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Instagram</div>
+                        <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#E4405F]">80.9%</div>
+                      <div className="text-sm text-muted-foreground">1014 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <svg className="w-6 h-6 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Twitter</div>
-                      <div className="text-sm text-muted-foreground">@ArnavutkoyBel</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#1DA1F2]">31.0%</div>
-                        <div className="text-sm text-muted-foreground">389 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <svg className="w-6 h-6 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Twitter</div>
+                        <div className="text-sm text-muted-foreground">@ArnavutkoyBel</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#1DA1F2]">31.0%</div>
+                      <div className="text-sm text-muted-foreground">389 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1877F2] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Facebook className="w-6 h-6 text-[#1877F2]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Facebook</div>
-                      <div className="text-sm text-muted-foreground">@Arnavutkoybelediyesi</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#1877F2]">42.8%</div>
-                        <div className="text-sm text-muted-foreground">537 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1877F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Facebook className="w-6 h-6 text-[#1877F2]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Facebook</div>
+                        <div className="text-sm text-muted-foreground">@Arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#1877F2]">42.8%</div>
+                      <div className="text-sm text-muted-foreground">537 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#6366F1] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Clock className="w-6 h-6 text-[#6366F1]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">NextSosyal</div>
-                      <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#6366F1]">17.8%</div>
-                        <div className="text-sm text-muted-foreground">223 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#6366F1]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Clock className="w-6 h-6 text-[#6366F1]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">NextSosyal</div>
+                        <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#6366F1]">17.8%</div>
+                      <div className="text-sm text-muted-foreground">223 kişi takip ediyor</div>
                     </div>
                   </div>
                 </div>
@@ -683,61 +691,69 @@ export default function Report() {
                 <h5 className="text-lg font-semibold text-foreground mb-4">Başkan Hesapları Genel Durum</h5>
                 
                 <div className="space-y-4">
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Instagram className="w-6 h-6 text-[#E4405F]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Instagram</div>
-                      <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#E4405F]">76.9%</div>
-                        <div className="text-sm text-muted-foreground">964 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Instagram className="w-6 h-6 text-[#E4405F]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Instagram</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#E4405F]">76.9%</div>
+                      <div className="text-sm text-muted-foreground">964 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <svg className="w-6 h-6 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Twitter</div>
-                      <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#1DA1F2]">29.3%</div>
-                        <div className="text-sm text-muted-foreground">367 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <svg className="w-6 h-6 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Twitter</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#1DA1F2]">29.3%</div>
+                      <div className="text-sm text-muted-foreground">367 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1877F2] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Facebook className="w-6 h-6 text-[#1877F2]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">Facebook</div>
-                      <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#1877F2]">39.6%</div>
-                        <div className="text-sm text-muted-foreground">497 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1877F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Facebook className="w-6 h-6 text-[#1877F2]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Facebook</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#1877F2]">39.6%</div>
+                      <div className="text-sm text-muted-foreground">497 kişi takip ediyor</div>
                     </div>
                   </div>
 
-                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#6366F1] flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
-                      <Clock className="w-6 h-6 text-[#6366F1]" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-semibold text-foreground">NextSosyal</div>
-                      <div className="text-sm text-muted-foreground">@mustafa_candaroglu</div>
-                      <div className="flex items-end justify-between mt-2">
-                        <div className="text-4xl font-bold text-[#6366F1]">17.5%</div>
-                        <div className="text-sm text-muted-foreground">219 kişi takip ediyor</div>
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#6366F1]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                        <Clock className="w-6 h-6 text-[#6366F1]" />
                       </div>
+                      <div>
+                        <div className="font-semibold text-foreground">NextSosyal</div>
+                        <div className="text-sm text-muted-foreground">@mustafa_candaroglu</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-4xl font-bold text-[#6366F1]">17.5%</div>
+                      <div className="text-sm text-muted-foreground">219 kişi takip ediyor</div>
                     </div>
                   </div>
                 </div>
