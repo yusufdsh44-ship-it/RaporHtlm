@@ -2,13 +2,19 @@ import ReportHeader from "@/components/ReportHeader";
 import SectionTitle from "@/components/SectionTitle";
 import ContentSection from "@/components/ContentSection";
 import DataTable from "@/components/DataTable";
-import { Users, AlertTriangle, Heart, Share2, Instagram, Facebook, Clock, Twitter } from "lucide-react";
+import StatCard from "@/components/StatCard";
+import ScoreDisplay from "@/components/ScoreDisplay";
+import { 
+  Users, AlertTriangle, Heart, Share2, Instagram, Facebook, Clock, Twitter, 
+  FileText, TrendingUp, CheckCircle2, Building2, Utensils, Bus, DollarSign,
+  Briefcase, Home, Activity, Cigarette, MessageSquare, Target, Shield, Wrench
+} from "lucide-react";
 
 export default function Report() {
   // BÖLÜM 3: İş Yükü Tablosu
   const workloadTableColumns = [
     { header: "Müdürlük Kodu", key: "kod", align: "center" as const },
-    { header: "Müdürlük Adı", key: "mudurl uk", align: "left" as const },
+    { header: "Müdürlük Adı", key: "mudurluk", align: "left" as const },
     { header: "İş Yükü Puanı (Ort: 2.23)", key: "puan", align: "center" as const },
     { header: "İş Yükünü Olumsuz Değerlendiren (Oran)", key: "oran", align: "center" as const },
   ];
@@ -51,7 +57,6 @@ export default function Report() {
     { kod: "127", mudurluk: "Veteriner İşleri", sigara: "%62.5", stres: "2.33 (Yüksek Stres)", isyuku: "3.29 (Yüksek Yük)", _highlight: "danger" as const },
     { kod: "109", mudurluk: "Halkla İlişkiler", sigara: "%60.9", stres: "2.16 (Orta Stres)", isyuku: "2.90 (Yüksek Yük)" },
     { kod: "126", mudurluk: "Temizlik İşleri", sigara: "%52.5", stres: "2.26 (Yüksek Stres)", isyuku: "2.88 (Yüksek Yük)", _highlight: "warning" as const },
-    { kod: "...", mudurluk: "...", sigara: "...", stres: "...", isyuku: "..." },
     { kod: "105", mudurluk: "Emlak ve İstimlak", sigara: "%14.3", stres: "2.24 (Yüksek Stres)", isyuku: "3.14 (Yüksek Yük)" },
   ];
 
@@ -103,7 +108,10 @@ export default function Report() {
 
         {/* Metodoloji ve Kapsam */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-foreground">Metodoloji ve Kapsam</h2>
+          <h2 className="text-2xl font-bold mb-6 text-foreground flex items-center gap-2">
+            <FileText className="w-6 h-6 text-primary" />
+            Metodoloji ve Kapsam
+          </h2>
           
           <ContentSection>
             <h3 className="text-xl font-bold mb-4 text-foreground">1. Analizin Kapsamı ve Metodolojik Yaklaşım</h3>
@@ -113,6 +121,7 @@ export default function Report() {
               (%68.7 katılım) sağladığı sayısal veriler ile bu kişilerin 456'sının bizzat yazdığı detaylı yorumların entegre bir analizine
               dayanmaktadır.
             </p>
+
 
             <p className="text-muted-foreground leading-relaxed mb-4">
               Bu çok boyutlu analiz 5 ana bileşenden oluşmaktadır:
@@ -137,18 +146,30 @@ export default function Report() {
               </li>
             </ul>
 
-            <p className="text-muted-foreground leading-relaxed mb-6">
+
+            <p className="text-foreground leading-relaxed mb-6 bg-primary/5 p-4 rounded-lg border-l-4 border-l-primary">
               Rapor boyunca bu iki veri seti; "NE olduğunu" (sayısal puanlar) ve "NEDEN olduğunu" (sözel yorumlar) ortaya koymak
               için birleştirilmiştir.
             </p>
 
             <h3 className="text-xl font-bold mb-4 text-foreground">2. Veri Güvenirliği ve Kalite Kontrolü</h3>
             
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed mb-4">
               Analizin istatistiksel güvenirliğini sağlamak amacıyla, alınan 1470 sayısal yanıtın tamamı titiz bir kalite kontrol sürecinden
               geçirilmiştir. İç tutarlılık ve dikkat kontrolü kurallarına uymayan veya kritik verileri eksik olan 219 adet anket analiz dışında
               tutulmuştur.
             </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-primary">
+                <div className="text-2xl font-bold text-primary">1,470</div>
+                <div className="text-sm text-muted-foreground">Alınan Yanıt</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                <div className="text-2xl font-bold text-destructive">219</div>
+                <div className="text-sm text-muted-foreground">Analiz Dışı Tutulan</div>
+              </div>
+            </div>
           </ContentSection>
         </div>
 
@@ -164,55 +185,88 @@ export default function Report() {
               (Puanlama 1: Kesinlikle Katılmıyorum, 4: Kesinlikle Katılıyorum şeklindedir. 2.50 puanın altı olumsuz, üstü olumlu alanı gösterir.)
             </p>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Genel Memnuniyet (Ana Gösterge)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-primary" />
+              1. Genel Memnuniyet (Ana Gösterge)
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Belediye genelinde, kurumda çalışmaya yönelik memnuniyet güçlü bir seviyededir.
             </p>
 
-            <div className="bg-primary/10 border-l-4 border-l-primary p-6 rounded-lg mb-6">
-              <div className="text-3xl font-bold text-primary mb-2">Genel Memnuniyet Ortalaması: 3.63 / 4.00</div>
+            <div className="bg-primary/10 border-l-4 border-l-primary p-8 rounded-lg mb-6 text-center">
+              <div className="text-sm text-muted-foreground mb-2">Genel Memnuniyet Ortalaması</div>
+              <div className="text-5xl font-bold text-primary mb-2">3.63 <span className="text-2xl text-muted-foreground">/ 4.00</span></div>
+              <div className="text-sm text-primary font-medium">Güçlü Seviye</div>
             </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">2. Kurumsal Aidiyet ve Anlam Duygusu (En Güçlü Alanlar)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Heart className="w-5 h-5 text-primary" />
+              2. Kurumsal Aidiyet ve Anlam Duygusu (En Güçlü Alanlar)
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Personelin kuruma olan bağlılığı ve yaptığı işi "anlamlı" bulma düzeyi, anketin en yüksek puan alan sorularıdır. Bu, güçlü bir
               kurum kültürüne işaret etmektedir.
             </p>
 
-            <ul className="space-y-3 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>En Yüksek Puan Alan Soru:</strong> "İşim aracılığıyla topluma/kamuya hizmet etmekten gurur duyuyorum" (Ortalama: 3.77)
-                <div className="ml-6 mt-1 text-sm">
-                  Katılımcıların %93.7'si (1173 / 1251 kişi) bu ifadeye "Katılıyorum" veya "Kesinlikle Katılıyorum" demiştir.
+            <div className="space-y-4 mb-6">
+              <div className="bg-primary/5 border-l-4 border-l-primary p-6 rounded-lg">
+                <div className="flex items-start gap-3">
+                  <Target className="w-6 h-6 text-primary shrink-0 mt-1" />
+                  <div className="flex-1">
+                    <div className="font-semibold text-foreground mb-2">En Yüksek Puan Alan Soru:</div>
+                    <div className="text-muted-foreground mb-3">"İşim aracılığıyla topluma/kamuya hizmet etmekten gurur duyuyorum"</div>
+                    <div className="flex items-center gap-4">
+                      <ScoreDisplay score={3.77} maxScore={4} />
+                      <div className="text-sm text-muted-foreground">
+                        %93.7 katılım (1173 / 1251 kişi) "Katılıyorum" veya "Kesinlikle Katılıyorum"
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Anlam Duygusu:</strong> "Yaptığım işin toplum için anlamlı ve faydalı olduğunu düşünüyorum" (Ortalama: 3.73)
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>İş Tatmini:</strong> "Yaptığım işi anlamlı buluyorum" (Ortalama: 3.69)
-              </li>
-            </ul>
+              </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">3. Ekip Çalışması ve Yatay İlişkiler (Güçlü Alan)</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-card p-5 rounded-lg border-l-4 border-l-primary">
+                  <div className="font-semibold text-foreground mb-2">Anlam Duygusu:</div>
+                  <div className="text-sm text-muted-foreground mb-3">"Yaptığım işin toplum için anlamlı ve faydalı olduğunu düşünüyorum"</div>
+                  <ScoreDisplay score={3.73} maxScore={4} />
+                </div>
+                <div className="bg-card p-5 rounded-lg border-l-4 border-l-primary">
+                  <div className="font-semibold text-foreground mb-2">İş Tatmini:</div>
+                  <div className="text-sm text-muted-foreground mb-3">"Yaptığım işi anlamlı buluyorum"</div>
+                  <ScoreDisplay score={3.69} maxScore={4} />
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Users className="w-5 h-5 text-primary" />
+              3. Ekip Çalışması ve Yatay İlişkiler (Güçlü Alan)
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Kurumsal aidiyetin yanı sıra, personelin kendi çalışma arkadaşlarıyla olan ilişkileri de son derece olumludur.
             </p>
 
-            <ul className="space-y-2 mb-4 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Ekip Uyumu:</strong> "İş arkadaşlarımla uyum içinde çalışırım" (Ortalama: 3.69)
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Ekip Desteği:</strong> "İş arkadaşlarımın teknik/sosyal desteği işimi kolaylaştırır" (Ortalama: 3.56)
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Dayanışma:</strong> "Ekibimizde dayanışma güçlüdür" (Ortalama: 3.53)
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-primary">
+                <div className="font-semibold text-foreground mb-2">Ekip Uyumu:</div>
+                <div className="text-sm text-muted-foreground mb-3">"İş arkadaşlarımla uyum içinde çalışırım"</div>
+                <ScoreDisplay score={3.69} maxScore={4} />
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-primary">
+                <div className="font-semibold text-foreground mb-2">Ekip Desteği:</div>
+                <div className="text-sm text-muted-foreground mb-3">"İş arkadaşlarımın teknik/sosyal desteği işimi kolaylaştırır"</div>
+                <ScoreDisplay score={3.56} maxScore={4} />
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-primary">
+                <div className="font-semibold text-foreground mb-2">Dayanışma:</div>
+                <div className="text-sm text-muted-foreground mb-3">"Ekibimizde dayanışma güçlüdür"</div>
+                <ScoreDisplay score={3.53} maxScore={4} />
+              </div>
+            </div>
           </ContentSection>
         </div>
 
@@ -224,73 +278,124 @@ export default function Report() {
           />
           
           <ContentSection>
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Yemekhane Hizmetleri</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Utensils className="w-5 h-5 text-destructive" />
+              1. Yemekhane Hizmetleri
+            </h3>
             
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>Sayısal Teşhis:</strong> "Yemekhane/yemek hizmeti kalitesinden memnunum" sorusu, 2.29 / 4.00 ortalama ile belediye genelindeki en
-              düşük puanlı temel hizmet alanıdır.
-            </p>
-
-            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
-              <p className="text-foreground leading-relaxed">
-                Bu düşük ortalamanın nedeni, soruya yanıt veren çalışanlar arasında her 10 kişiden yaklaşık 6'sının (toplam 634 kişi,
-                %56.3) hizmetten memnun olmadığını ("Katılmıyorum" veya "Kesinlikle Katılmıyorum") belirtmiş olmasıdır.
-              </p>
+            <div className="bg-destructive/10 border-l-4 border-l-destructive p-6 rounded-lg mb-4">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-6 h-6 text-destructive shrink-0 mt-1" />
+                <div className="flex-1">
+                  <div className="font-semibold text-foreground mb-2">Sayısal Teşhis:</div>
+                  <p className="text-muted-foreground leading-relaxed mb-3">
+                    "Yemekhane/yemek hizmeti kalitesinden memnunum" sorusu, 2.29 / 4.00 ortalama ile belediye genelindeki en
+                    düşük puanlı temel hizmet alanıdır.
+                  </p>
+                  <div className="flex items-center gap-4">
+                    <ScoreDisplay score={2.29} maxScore={4} />
+                    <div className="text-sm text-muted-foreground">En düşük puan</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
+            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <div className="text-4xl font-bold text-warning mb-2">634 Kişi</div>
+                  <div className="text-sm text-muted-foreground">Her 10 kişiden yaklaşık 6'sı</div>
+                </div>
+                <div>
+                  <div className="text-4xl font-bold text-warning mb-2">%56.3</div>
+                  <div className="text-sm text-muted-foreground">Memnun olmadığını belirtti</div>
+                </div>
+              </div>
+            </div>
+
+            <h4 className="font-semibold text-foreground mb-3">Sözel Bulgular (Kök Neden Analizi):</h4>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>Sözel Bulgular (Kök Neden Analizi):</strong> 456 adet sözel yorum incelendiğinde, bu 634 kişilik memnuniyetsizliğin 5 ana temel
+              456 adet sözel yorum incelendiğinde, bu 634 kişilik memnuniyetsizliğin 5 ana temel
               konudan kaynaklandığı görülmüştür:
             </p>
 
-            <ol className="space-y-3 mb-6 ml-6 list-decimal">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Fiyat Farklılığı (145 yorum):</strong> En sık dile getirilen konu, 'şirket personeli/KHK'lı' çalışanlar ile 'memur' çalışanlar arasındaki
-                fiyat farkıdır.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Kalite ve Lezzet (73 yorum):</strong> Fiyattan bağımsız olarak, yemeğin kalitesine yönelik ciddi ifadeler mevcuttur (örn: "yağlı",
-                "lezzetsiz", "soğuk", "porsiyon").
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Hijyen (25 yorum):</strong> Yemekhane hijyenine yönelik ("tepsiler kirli", "çatal/kaşıklar lekeli" vb.) ifadeler bulunmaktadır.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Alternatif Alan Talebi (14 yorum):</strong> Yorumlarda, "dışarıdan getirilen yemeği yiyebileceği bir alan olmadığı" veya "Ana
-                Binada bir kantin/kafeterya açılması gerektiği" belirtilmiştir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Ödeme Sistemi (10 yorum):</strong> Yorumlarda, "kullanılmayan günlerin ücretinin kesilmemesi" veya "yediği kadar ödeme"
-                gerektiği belirtilmiştir.
-              </li>
-            </ol>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                <div className="text-2xl font-bold text-destructive mb-1">145</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Fiyat Farklılığı:</div>
+                <div className="text-xs text-muted-foreground">'Şirket personeli/KHK'lı' ve 'memur' arasındaki fiyat farkı</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">73</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Kalite ve Lezzet:</div>
+                <div className="text-xs text-muted-foreground">"Yağlı", "lezzetsiz", "soğuk", "porsiyon"</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">25</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Hijyen:</div>
+                <div className="text-xs text-muted-foreground">"Tepsiler kirli", "çatal/kaşıklar lekeli"</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">14</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Alternatif Alan Talebi:</div>
+                <div className="text-xs text-muted-foreground">Kantin/kafeterya talebi</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">10</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Ödeme Sistemi:</div>
+                <div className="text-xs text-muted-foreground">"Yediği kadar ödeme" talebi</div>
+              </div>
+            </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">2. Servis (Ulaşım) Hizmetleri</h3>
+            <h3 className="text-lg font-semibold mb-4 mt-8 text-foreground flex items-center gap-2">
+              <Bus className="w-5 h-5 text-warning" />
+              2. Servis (Ulaşım) Hizmetleri
+            </h3>
             
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>Sayısal Teşhis (Kutuplaşma):</strong> "Servis (ulaşım) hizmeti kalitesi yeterlidir" sorusunun genel ortalaması 2.71 / 4.00 ile nötr
-              seviyededir.
-            </p>
+            <div className="bg-card p-6 rounded-lg mb-4">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="text-lg font-semibold text-foreground">Sayısal Teşhis (Kutuplaşma):</div>
+                <ScoreDisplay score={2.71} maxScore={4} label="Nötr Seviye" />
+              </div>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                "Servis (ulaşım) hizmeti kalitesi yeterlidir" sorusunun genel ortalaması 2.71 / 4.00 ile nötr seviyededir.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-primary/10 p-4 rounded-lg">
+                  <div className="text-3xl font-bold text-primary mb-1">697</div>
+                  <div className="text-sm text-muted-foreground">Memnun Olan</div>
+                </div>
+                <div className="bg-destructive/10 p-4 rounded-lg">
+                  <div className="text-3xl font-bold text-destructive mb-1">420</div>
+                  <div className="text-sm text-muted-foreground">Memnun Olmayan</div>
+                </div>
+              </div>
+            </div>
 
-            <ul className="space-y-2 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                Bu puanın ardındaki sayısal döküm, 697 "Memnun Olan" (Katılıyorum/Kesinlikle Katılıyorum) çalışana karşılık, 420
-                "Memnun Olmayan" (Katılmıyorum/Kesinlikle Katılmıyorum) çalışan olduğunu göstermektedir.
-              </li>
-            </ul>
+            <div className="bg-warning/5 p-4 rounded-lg border-l-4 border-l-warning mb-6">
+              <p className="text-foreground leading-relaxed">
+                <strong>Sözel Sentez:</strong> Sözel analiz, bu 420 kişilik "Memnun Olmayan" grubun profilini netleştirmektedir. Alınan 101 adet spesifik
+                yorumun ezici çoğunluğu, "ilçe dışı servislerin" kaldırılması konusuna odaklanmıştır. Bu durum, ilçe içi servis kullanıcıları ile ilçe
+                dışından gelen personel grubu arasında belirgin bir memnuniyet farklılığı olduğunu ortaya koymaktadır.
+              </p>
+            </div>
 
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              <strong>Sözel Sentez:</strong> Sözel analiz, bu 420 kişilik "Memnun Olmayan" grubun profilini netleştirmektedir. Alınan 101 adet spesifik
-              yorumun ezici çoğunluğu, "ilçe dışı servislerin" kaldırılması konusuna odaklanmıştır. Bu durum, ilçe içi servis kullanıcıları ile ilçe
-              dışından gelen personel grubu arasında belirgin bir memnuniyet farklılığı olduğunu ortaya koymaktadır.
-            </p>
-
-            <h3 className="text-lg font-semibold mb-4 text-foreground">3. Ücret Algısı</h3>
+            <h3 className="text-lg font-semibold mb-4 mt-8 text-foreground flex items-center gap-2">
+              <DollarSign className="w-5 h-5 text-warning" />
+              3. Ücret Algısı
+            </h3>
             
-            <p className="text-muted-foreground leading-relaxed">
-              <strong>Sayısal Teşhis (Ücret):</strong> "Piyasa koşullarıyla kıyaslandığında verilen ücretler makuldür" sorusunun ortalaması 2.76 / 4.00 (Nötr)
-              seviyesindedir.
-            </p>
+            <div className="bg-card p-6 rounded-lg">
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <p className="text-muted-foreground leading-relaxed">
+                    <strong>Sayısal Teşhis (Ücret):</strong> "Piyasa koşullarıyla kıyaslandığında verilen ücretler makuldür" sorusunun ortalaması 2.76 / 4.00 (Nötr)
+                    seviyesindedir.
+                  </p>
+                </div>
+                <ScoreDisplay score={2.76} maxScore={4} label="Nötr" />
+              </div>
+            </div>
           </ContentSection>
         </div>
 
@@ -306,21 +411,40 @@ export default function Report() {
               (Sorular olumluya çevrilerek (ters kodlanarak) analiz edilmiştir. Puanlama: 1=Olumsuz, 4=Olumlu.)
             </p>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">Sayısal Teşhis (Belediye Geneli)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Briefcase className="w-5 h-5 text-destructive" />
+              Sayısal Teşhis (Belediye Geneli):
+            </h3>
             
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Belediye genelinde, "İş Yükü Teması"nı (<em>duygusal zorlanma, görev fazlalığı, talep yoğunluğu, zaman sıkışıklığı</em>) ölçen soruların
-              genel ortalaması 2.23 / 4.00'tür.
-            </p>
-
-            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
-              <p className="text-foreground leading-relaxed">
-                Bu düşük puan, belediye genelindeki 1251 geçerli katılımcının 719'unun (%57.5) İş Yükü Teması'nı olumsuz
-                değerlendirmesinden (tema puanı 2.50'nin altındadır) kaynaklanmaktadır.
+            <div className="bg-card p-6 rounded-lg mb-4">
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Belediye genelinde, "İş Yükü Teması"nı (<em>duygusal zorlanma, görev fazlalığı, talep yoğunluğu, zaman sıkışıklığı</em>) ölçen soruların
+                genel ortalaması 2.23 / 4.00'tür.
               </p>
+              <div className="flex items-center gap-4">
+                <ScoreDisplay score={2.23} maxScore={4} label="Düşük Puan" />
+              </div>
             </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">Sayısal Teşhis (Kırmızı Alarm Veren Müdürlükler)</h3>
+            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-6 h-6 text-warning shrink-0 mt-1" />
+                <div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <div className="text-4xl font-bold text-warning mb-2">719 Kişi</div>
+                      <div className="text-sm text-muted-foreground">1251 geçerli katılımcıdan</div>
+                    </div>
+                    <div>
+                      <div className="text-4xl font-bold text-warning mb-2">%57.5</div>
+                      <div className="text-sm text-muted-foreground">İş Yükü Teması'nı olumsuz değerlendirdi</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-lg font-semibold mb-4 text-foreground">Sayısal Teşhis (Kırmızı Alarm Veren Müdürlükler):</h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Genel ortalaması %57.5 olan bu olumsuz değerlendirme, bazı müdürlüklerde operasyonel tükenmişliğin "bariz" bir sorun haline
@@ -330,30 +454,54 @@ export default function Report() {
 
             <DataTable columns={workloadTableColumns} data={workloadTableData} />
 
-            <h3 className="text-lg font-semibold mb-4 mt-6 text-foreground">Sözel Bulgular (Sentez)</h3>
+            <h3 className="text-lg font-semibold mb-4 mt-6 text-foreground">Sözel Bulgular (Sentez):</h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               456 adet sözel yorumun tamamı incelendiğinde, bu 4 müdürlüğün düşük puanlarının nedenleri spesifik olarak doğrulanmıştır:
             </p>
 
-            <ul className="space-y-3 mb-4 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Zabıta Müdürlüğü (Puan: 1.94):</strong> Bu müdürlükten gelen toplam 62 yorumun 32'si (yani yarısından fazlası) doğrudan "çalışma
-                saati", "40/48 saat", "nöbet" veya "hafta sonu izni" gibi iş yükü düzenlemeleriyle ilgili şikayetler içermektedir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>İmar ve Şehircilik (Puan: 1.66):</strong> Bu müdürlükten gelen 23 yorumun 10'u, düşük puanın sebebini "iş yoğunluğu", "stres",
-                "vatandaş talepleri" ve "personel eksikliği" olarak belirtmiştir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Fen İşleri (Puan: 1.79):</strong> Bu müdürlükten gelen 10 yorumun 6'sı, iş yükünü artıran temel neden olarak "saha araçlarının
-                eski/konforsuz" veya "yetersiz" olmasını göstermiştir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Veteriner İşleri (Puan: 1.71):</strong> Bu müdürlükten gelen 15 yorumun 5'i, düşük puanın sebebini "personel eksikliği", "ağır iş yükü"
-                ve "barınaktaki su sıkıntısı" gibi temel eksikliklere bağlamıştır.
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-destructive">
+                <div className="flex items-center gap-2 mb-2">
+                  <Shield className="w-5 h-5 text-destructive" />
+                  <div className="font-semibold text-foreground">Zabıta Müdürlüğü</div>
+                  <div className="text-sm text-destructive ml-auto">Puan: 1.94</div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  62 yorumun 32'si "çalışma saati", "40/48 saat", "nöbet" veya "hafta sonu izni" şikayetleri
+                </div>
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-destructive">
+                <div className="flex items-center gap-2 mb-2">
+                  <Building2 className="w-5 h-5 text-destructive" />
+                  <div className="font-semibold text-foreground">İmar ve Şehircilik</div>
+                  <div className="text-sm text-destructive ml-auto">Puan: 1.66</div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  23 yorumun 10'u "iş yoğunluğu", "stres", "vatandaş talepleri" ve "personel eksikliği"
+                </div>
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-destructive">
+                <div className="flex items-center gap-2 mb-2">
+                  <Wrench className="w-5 h-5 text-destructive" />
+                  <div className="font-semibold text-foreground">Fen İşleri</div>
+                  <div className="text-sm text-destructive ml-auto">Puan: 1.79</div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  10 yorumun 6'sı "saha araçlarının eski/konforsuz" veya "yetersiz" olması
+                </div>
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-destructive">
+                <div className="flex items-center gap-2 mb-2">
+                  <Heart className="w-5 h-5 text-destructive" />
+                  <div className="font-semibold text-foreground">Veteriner İşleri</div>
+                  <div className="text-sm text-destructive ml-auto">Puan: 1.71</div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  15 yorumun 5'i "personel eksikliği", "ağır iş yükü" ve "barınaktaki su sıkıntısı"
+                </div>
+              </div>
+            </div>
           </ContentSection>
         </div>
 
@@ -365,7 +513,10 @@ export default function Report() {
           />
           
           <ContentSection>
-            <h3 className="text-lg font-semibold mb-4 text-foreground">Sayısal Teşhis (Genel Döküm)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Home className="w-5 h-5 text-warning" />
+              Sayısal Teşhis (Genel Döküm):
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               "Ortak alanlar (çay ocağı, dinlenme alanı, tuvaletler vb.) yeterlidir" sorusu, belediye genelinde ciddi bir memnuniyetsizlik
@@ -373,31 +524,44 @@ export default function Report() {
             </p>
 
             <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
-              <p className="text-foreground leading-relaxed">
-                1251 geçerli katılımcının 453'ü (%36.4) bu alanları "yetersiz" bulduğunu ("Katılmıyorum" veya "Kesinlikle Katılmıyorum") belirtmiştir.
-                (Bu durum, sorunun genel ortalamasını 2.81 / 4.00 puana düşürmektedir.)
-              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <div className="text-4xl font-bold text-warning mb-2">453 Kişi</div>
+                  <div className="text-sm text-muted-foreground">1251 geçerli katılımcıdan</div>
+                </div>
+                <div>
+                  <div className="text-4xl font-bold text-warning mb-2">%36.4</div>
+                  <div className="text-sm text-muted-foreground">Alanları "yetersiz" buldu</div>
+                </div>
+              </div>
+              <div className="mt-4">
+                <ScoreDisplay score={2.81} maxScore={4} label="Genel Ortalama" />
+              </div>
             </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">Sözel Bulgular ("Sorun Ne?" - Ana Bina)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground">Sözel Bulgular ("Sorun Ne?" - Ana Bina):</h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Ana Bina personelinin şikayetleri (toplam 268 yorum incelendiğinde) 3 ana alanda toplanmıştır:
             </p>
 
-            <ol className="space-y-3 mb-6 ml-6 list-decimal">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Dinlenme Alanı ve Çay Ocağı Yetersizliği (43 yorum):</strong> En sık bahsedilen konu, personelin mola verebileceği,
-                oturabileceği veya çay içebileceği alanların eksikliğidir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Tuvalet ve Hijyen Sorunları (32 yorum):</strong> İkinci en sık bahsedilen konu, tuvaletlerin "arızalı" veya "hijyenik" olmamasıdır.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Soyunma Odası ve Dolap Eksikliği (11 yorum):</strong> (Talep Destek Hizmetleri, Fen İşleri ve Sosyal Destek gibi Ana Binaya
-                bağlı saha/atölye ekiplerinden gelmektedir).
-              </li>
-            </ol>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">43</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Dinlenme Alanı ve Çay Ocağı</div>
+                <div className="text-xs text-muted-foreground">Mola verebileceği, çay içebileceği alanların eksikliği</div>
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">32</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Tuvalet ve Hijyen</div>
+                <div className="text-xs text-muted-foreground">Tuvaletlerin "arızalı" veya "hijyenik" olmaması</div>
+              </div>
+              <div className="bg-card p-5 rounded-lg border-l-4 border-l-warning">
+                <div className="text-2xl font-bold text-warning mb-1">11</div>
+                <div className="text-sm font-semibold text-foreground mb-2">Soyunma Odası ve Dolap</div>
+                <div className="text-xs text-muted-foreground">Saha/atölye ekiplerinden talepler</div>
+              </div>
+            </div>
 
             <h3 className="text-lg font-semibold mb-4 text-foreground">Müdürlük Vurgusu ("Sorun Nerede?" - Dış Birimler)</h3>
             
@@ -406,21 +570,44 @@ export default function Report() {
               iken, Dış Birimlerden Temizlik İşleri (126) bu konuda "kırmızı alarm" vermektedir:
             </p>
 
-            <ul className="space-y-3 mb-4 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Sayısal Kanıt (126):</strong> Belediye genelinde "Ortak Alan" memnuniyetsizliği %36.4 iken, Temizlik İşleri'nde bu oran %71.8'e (177
-                katılımcıdan 127'si) fırlamaktadır. Bu müdürlüğün bu sorudaki puanı 1.88 / 4.00'dür (Genel ortalamanın 1 puan altı).
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Sözel Kanıt (126):</strong> Bu müdürlükten gelen yorumlar, sorunun Ana Bina'daki gibi "yetersizlik" değil, "temel yokluk" olduğunu
-                doğrulamaktadır: "500 küsür insana 3 tuvalet yetersiz", "Soyunma alanı kısıtlı", "Tuvalet, banyo, soyunma dolapları ve odası
-                yetersiz", "Çay ocağı yok. Tuvalet, soyunma odası yok".
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div className="bg-destructive/10 border-l-4 border-l-destructive p-6 rounded-lg">
+                <div className="flex items-center gap-2 mb-3">
+                  <AlertTriangle className="w-6 h-6 text-destructive" />
+                  <div className="font-semibold text-foreground">Sayısal Kanıt (126)</div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-muted-foreground">Belediye Geneli</span>
+                    <span className="text-xl font-bold text-warning">%36.4</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-muted-foreground">Temizlik İşleri</span>
+                    <span className="text-xl font-bold text-destructive">%71.8</span>
+                  </div>
+                  <div className="mt-3 text-sm text-muted-foreground">
+                    177 katılımcıdan 127'si memnuniyetsiz
+                  </div>
+                  <ScoreDisplay score={1.88} maxScore={4} label="Genel ortalamanın 1 puan altı" />
+                </div>
+              </div>
+              <div className="bg-destructive/10 border-l-4 border-l-destructive p-6 rounded-lg">
+                <div className="flex items-center gap-2 mb-3">
+                  <MessageSquare className="w-6 h-6 text-destructive" />
+                  <div className="font-semibold text-foreground">Sözel Kanıt (126)</div>
+                </div>
+                <div className="space-y-2 text-sm text-muted-foreground">
+                  <div>"500 küsür insana 3 tuvalet yetersiz"</div>
+                  <div>"Soyunma alanı kısıtlı"</div>
+                  <div>"Tuvalet, banyo, soyunma dolapları ve odası yetersiz"</div>
+                  <div>"Çay ocağı yok. Tuvalet, soyunma odası yok"</div>
+                </div>
+              </div>
+            </div>
           </ContentSection>
         </div>
 
-        {/* BÖLÜM 5: SPESİFİK MÜDÜRLÜK ANALİZLERİ (ANA BİNA DIŞI BİRİMLER) */}
+        {/* BÖLÜM 5: SPESİFİK MÜDÜRLÜK ANALİZLERİ */}
         <div className="mb-12">
           <SectionTitle
             number="5"
@@ -433,110 +620,143 @@ export default function Report() {
               ele alınmıştır.
             </p>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. SPESİFİK PROFİL: TEMİZLİK İŞLERİ MÜDÜRLÜĞÜ (Kod 126)</h3>
-            
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Bu müdürlük, analizimizdeki en kritik ve paradoksal bulgulara sahiptir. "Genel Memnuniyet" puanı 3.64 / 4.00 ile yüksek görünse
-              de, diğer tüm göstergeler (sayısal, sözel ve davranışsal) bu puanın bir "memnuniyet" değil, bir "sessizlik" veya "çekince" perdesi
-              olabileceğine işaret etmektedir.
-            </p>
+            <div className="bg-destructive/5 border-l-4 border-l-destructive p-6 rounded-lg mb-6">
+              <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+                <Building2 className="w-6 h-6 text-destructive" />
+                1. SPESİFİK PROFİL: TEMİZLİK İŞLERİ MÜDÜRLÜĞÜ (Kod 126)
+              </h3>
+              
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Bu müdürlük, analizimizdeki en kritik ve paradoksal bulgulara sahiptir. "Genel Memnuniyet" puanı 3.64 / 4.00 ile yüksek görünse
+                de, diğer tüm göstergeler (sayısal, sözel ve davranışsal) bu puanın bir "memnuniyet" değil, bir "sessizlik" veya "çekince" perdesi
+                olabileceğine işaret etmektedir.
+              </p>
 
-            <h4 className="font-semibold text-foreground mb-3">Davranışsal Bulgular (Kopukluk):</h4>
-            
-            <ul className="space-y-2 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Katılım:</strong> 578 personelden 177 geçerli katılımla (%30.6), ankete katılımın en düşük olduğu büyük birimdir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>İletişim:</strong> Kurumsal "Belediye" (%68.7) ve "Başkan" (%66.9) hesaplarını takip oranı, belediye ortalamasının (%83.6) çok
-                altında, en düşükler arasındadır.
-              </li>
-            </ul>
+              <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+                <Users className="w-5 h-5" />
+                Davranışsal Bulgular (Kopukluk):
+              </h4>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-card p-4 rounded-lg">
+                  <div className="text-sm text-muted-foreground mb-1">Katılım</div>
+                  <div className="text-2xl font-bold text-destructive">%30.6</div>
+                  <div className="text-xs text-muted-foreground">578 personelden 177 geçerli katılım - en düşük</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg">
+                  <div className="text-sm text-muted-foreground mb-1">İletişim</div>
+                  <div className="flex gap-2 items-end">
+                    <div className="text-2xl font-bold text-destructive">%68.7</div>
+                    <div className="text-lg text-muted-foreground">/</div>
+                    <div className="text-2xl font-bold text-destructive">%66.9</div>
+                  </div>
+                  <div className="text-xs text-muted-foreground">Belediye / Başkan takip oranı (ort: %83.6)</div>
+                </div>
+              </div>
 
-            <h4 className="font-semibold text-foreground mb-3">Sayısal Bulgular (Fiziksel Koşul Krizi):</h4>
-            
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Bu müdürlük, belediyenin en kötü fiziksel koşullarına sahiptir:
-            </p>
+              <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-destructive" />
+                Sayısal Bulgular (Fiziksel Koşul Krizi):
+              </h4>
+              
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Bu müdürlük, belediyenin en kötü fiziksel koşullarına sahiptir:
+              </p>
 
-            <ul className="space-y-2 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Ortak Alanlar:</strong> Puanı 1.88 / 4.00'dür (Belediye Ort: 2.81). Katılımcıların %71.8'i (177 kişiden 127'si) ortak alanlardan
-                memnuniyetsizdir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Yemekhane Hizmeti:</strong> Puanı 1.94 / 4.00'tür (Belediye Ort: 2.29).
-              </li>
-            </ul>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                  <div className="font-semibold text-foreground mb-2">Ortak Alanlar</div>
+                  <ScoreDisplay score={1.88} maxScore={4} label="Belediye Ort: 2.81" />
+                  <div className="text-xs text-muted-foreground mt-2">%71.8 memnuniyetsiz (177 kişiden 127'si)</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                  <div className="font-semibold text-foreground mb-2">Yemekhane Hizmeti</div>
+                  <ScoreDisplay score={1.94} maxScore={4} label="Belediye Ort: 2.29" />
+                </div>
+              </div>
 
-            <h4 className="font-semibold text-foreground mb-3">Sözel Bulgular (Kök Nedenler):</h4>
-            
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Belediye genelindeki 456 yorumun 102'si (%22.3) bu tek müdürlükten gelmiştir. Bu yorumlar, yukarıdaki sayısal çöküşün
-              nedenlerini doğrulamaktadır:
-            </p>
+              <h4 className="font-semibold text-foreground mb-3">Sözel Bulgular (Kök Nedenler):</h4>
+              
+              <div className="bg-warning/10 p-4 rounded-lg mb-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <MessageSquare className="w-5 h-5 text-warning" />
+                  <span className="font-semibold text-foreground">456 yorumun 102'si (%22.3) bu tek müdürlükten geldi</span>
+                </div>
+              </div>
 
-            <ol className="space-y-3 mb-6 ml-6 list-decimal">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Fiziksel Koşullar (50+ yorum):</strong> Yorumlar, sorunun "temel yokluk" olduğunu göstermektedir: "500 küsür insana 3 tuvalet
-                yetersiz", "Tuvalet, banyo, soyunma dolapları ve odası yetersiz", "Çay ocağı yok. Tuvalet, soyunma odası yok".
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Yönetimsel Sorunlar (30+ yorum):</strong> Çok sayıda yorum, "psikolojik baskı", "aşağılama", "köle gibi görülme" ve amirleri
-                tarafından sürekli "tutanakla tehdit edilme" konularını bildirmiştir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Finansal Mağduriyet (10+ yorum):</strong> Şoförler, kaza sonrası "araç değer kaybını" ceplerinden ödemek zorunda
-                bırakıldıklarını belirtmiştir.
-              </li>
-            </ol>
+              <div className="space-y-3">
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                  <div className="font-semibold text-foreground mb-2">1. Fiziksel Koşullar (50+ yorum)</div>
+                  <div className="text-sm text-muted-foreground">"500 küsür insana 3 tuvalet yetersiz", "Tuvalet, banyo, soyunma dolapları ve odası yetersiz", "Çay ocağı yok. Tuvalet, soyunma odası yok"</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                  <div className="font-semibold text-foreground mb-2">2. Yönetimsel Sorunlar (30+ yorum)</div>
+                  <div className="text-sm text-muted-foreground">"Psikolojik baskı", "aşağılama", "köle gibi görülme" ve sürekli "tutanakla tehdit edilme"</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-destructive">
+                  <div className="font-semibold text-foreground mb-2">3. Finansal Mağduriyet (10+ yorum)</div>
+                  <div className="text-sm text-muted-foreground">Şoförler kaza sonrası "araç değer kaybını" ceplerinden ödemek zorunda kalıyor</div>
+                </div>
+              </div>
+            </div>
 
-            <h3 className="text-lg font-semibold mb-4 mt-8 text-foreground">2. SPESİFİK PROFİL: ZABITA MÜDÜRLÜĞÜ (Kod 130)</h3>
-            
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Zabıta, sorunlarını en şeffaf bildiren müdürlüktür. Sayısal ve sözel veriler tam bir uyum içindedir. Sorun "paradoks" değil, "bariz
-              tükenmişliktir".
-            </p>
+            <div className="bg-warning/5 border-l-4 border-l-warning p-6 rounded-lg">
+              <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+                <Shield className="w-6 h-6 text-warning" />
+                2. SPESİFİK PROFİL: ZABITA MÜDÜRLÜĞÜ (Kod 130)
+              </h3>
+              
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Zabıta, sorunlarını en şeffaf bildiren müdürlüktür. Sayısal ve sözel veriler tam bir uyum içindedir. Sorun "paradoks" değil, "bariz
+                tükenmişliktir".
+              </p>
 
-            <h4 className="font-semibold text-foreground mb-3">Katılım ve Memnuniyet:</h4>
-            
-            <ul className="space-y-2 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Katılım:</strong> 135 personelden 95 geçerli katılım (%70.4 Katılım - Yüksek).
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Genel Memnuniyet:</strong> 3.32 / 4.00 (Belediye ortalamasının (3.63) belirgin şekilde altında).
-              </li>
-            </ul>
+              <h4 className="font-semibold text-foreground mb-3">Katılım ve Memnuniyet:</h4>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-card p-4 rounded-lg">
+                  <div className="text-sm text-muted-foreground mb-1">Katılım</div>
+                  <div className="text-2xl font-bold text-primary">%70.4</div>
+                  <div className="text-xs text-muted-foreground">135 personelden 95 geçerli katılım - Yüksek</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg">
+                  <div className="text-sm text-muted-foreground mb-1">Genel Memnuniyet</div>
+                  <div className="text-2xl font-bold text-warning">3.32 / 4.00</div>
+                  <div className="text-xs text-muted-foreground">Belediye ortalaması: 3.63</div>
+                </div>
+              </div>
 
-            <h4 className="font-semibold text-foreground mb-3">Sayısal Sorun Alanı (İş Yükü):</h4>
-            
-            <ul className="space-y-2 mb-6 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>"İş Yükü Teması" Puanı:</strong> 1.94 / 4.00'tür (Belediye Ort: 2.23).
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                Bu müdürlükteki 95 katılımcının 75'i (%78.9) "İş Yükü" temasını olumsuz değerlendirmiştir.
-              </li>
-            </ul>
+              <h4 className="font-semibold text-foreground mb-3">Sayısal Sorun Alanı (İş Yükü):</h4>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                  <div className="font-semibold text-foreground mb-2">"İş Yükü Teması" Puanı</div>
+                  <ScoreDisplay score={1.94} maxScore={4} label="Belediye Ort: 2.23" />
+                </div>
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                  <div className="text-3xl font-bold text-warning">%78.9</div>
+                  <div className="text-sm text-muted-foreground">95 katılımcının 75'i olumsuz değerlendirdi</div>
+                </div>
+              </div>
 
-            <h4 className="font-semibold text-foreground mb-3">Sözel Bulgular (Kök Nedenler):</h4>
-            
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Belediye genelinde en çok yorum yapan ikinci müdürlüktür (62 yorum). Bu yorumlar, 1.94'lük düşük puanın nedenlerini net bir
-              şekilde açıklamaktadır:
-            </p>
+              <h4 className="font-semibold text-foreground mb-3">Sözel Bulgular (Kök Nedenler):</h4>
+              
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Belediye genelinde en çok yorum yapan ikinci müdürlüktür (62 yorum). Bu yorumlar, 1.94'lük düşük puanın nedenlerini net bir
+                şekilde açıklamaktadır:
+              </p>
 
-            <ol className="space-y-3 mb-4 ml-6 list-decimal">
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>İş Yükü Düzenlemesi (32 yorum):</strong> Yorumların yarısından fazlası doğrudan "haftalık 48 saatlik çalışma süresi" ve "6 günde
-                1 nöbet sistemi" gibi iş yükü düzenlemeleriyle ilgili şikayetler içermektedir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                <strong>Hak Ediş Sorunları (30+ yorum):</strong> Personelin moralini bozan iki ana konu: "Spor salonu kullanımının ücretsiz olmaması"
-                (30+ yorum) ve yıllık izin alırken "hafta sonlarının izinden sayılmaması" (20+ yorum).
-              </li>
-            </ol>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                  <div className="font-semibold text-foreground mb-2">1. İş Yükü Düzenlemesi (32 yorum)</div>
+                  <div className="text-sm text-muted-foreground">"Haftalık 48 saatlik çalışma süresi" ve "6 günde 1 nöbet sistemi"</div>
+                </div>
+                <div className="bg-card p-4 rounded-lg border-l-4 border-l-warning">
+                  <div className="font-semibold text-foreground mb-2">2. Hak Ediş Sorunları (30+ yorum)</div>
+                  <div className="text-sm text-muted-foreground">"Spor salonu ücretli" (30+ yorum) ve "hafta sonları izinden sayılıyor" (20+ yorum)</div>
+                </div>
+              </div>
+            </div>
           </ContentSection>
         </div>
 
@@ -548,35 +768,46 @@ export default function Report() {
           />
           
           <ContentSection>
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Metodoloji ve Ölçek</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Heart className="w-5 h-5 text-primary" />
+              1. Metodoloji ve Ölçek
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Bu bölümde, personelin psikolojik esenlik düzeyini ölçmek amacıyla 4 soruluk bir tarama seti kullanılmıştır. Bu set, klinik tarama
               araçları olan PHQ-2 (depresif duygu durumu ve anhedoni) ve GAD-2 (genel kaygı bozukluğu) ölçeklerinin bir adaptasyonudur.
             </p>
 
-            <ul className="space-y-2 mb-4 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                Sorular (46 ve 47), son iki haftadaki "çökkün/umutsuz hissetme" ve "keyif alamama" durumlarını ölçer.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                Sorular (48 ve 49), son iki haftadaki "gergin/kaygılı hissetme" ve "endişeleri kontrol edememe" durumlarını ölçer.
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-primary">
+                <div className="font-semibold text-foreground mb-2">Sorular 46 ve 47</div>
+                <div className="text-sm text-muted-foreground">Son iki haftadaki "çökkün/umutsuz hissetme" ve "keyif alamama"</div>
+              </div>
+              <div className="bg-card p-4 rounded-lg border-l-4 border-l-primary">
+                <div className="font-semibold text-foreground mb-2">Sorular 48 ve 49</div>
+                <div className="text-sm text-muted-foreground">Son iki haftadaki "gergin/kaygılı hissetme" ve "endişeleri kontrol edememe"</div>
+              </div>
+            </div>
 
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Bu analiz, bir "tanı" koymayı değil, hangi birimlerin psikolojik risk altında olduğunu ve iş faktörleriyle ilişkisini tespit etmeyi
-              amaçlar. (Puanlama 1=İyi/Düşük Risk, 4=Kötü/Yüksek Risk şeklindedir).
-            </p>
+            <div className="bg-primary/5 p-4 rounded-lg border-l-4 border-l-primary mb-6">
+              <p className="text-foreground leading-relaxed text-sm">
+                Bu analiz, bir "tanı" koymayı değil, hangi birimlerin psikolojik risk altında olduğunu ve iş faktörleriyle ilişkisini tespit etmeyi
+                amaçlar. (Puanlama 1=İyi/Düşük Risk, 4=Kötü/Yüksek Risk şeklindedir).
+              </p>
+            </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">2. Sayısal Teşhis (Belediye Geneli)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground">2. Sayısal Teşhis (Belediye Geneli):</h3>
             
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Belediye genelinde, 4 soruluk "Psikolojik Sağlık Taraması" ortalaması 2.09 / 4.00'dür. Bu puan, 2.50 olan risk çizgisinin altında,
-              "orta-düşük" bir psikolojik risk seviyesine işaret etmektedir.
-            </p>
+            <div className="bg-primary/10 p-6 rounded-lg text-center mb-6">
+              <div className="text-sm text-muted-foreground mb-2">Psikolojik Sağlık Taraması Ortalaması</div>
+              <div className="text-4xl font-bold text-primary mb-2">2.09 <span className="text-2xl text-muted-foreground">/ 4.00</span></div>
+              <div className="text-sm text-primary font-medium">Orta-Düşük Risk (2.50 çizgisinin altında)</div>
+            </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">3. Sentez (İş Yükü ve Psikolojik Sağlık Korelasyonu)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Activity className="w-5 h-5 text-destructive" />
+              3. Sentez (İş Yükü ve Psikolojik Sağlık Korelasyonu)
+            </h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Personelin psikolojik sağlığını etkileyen faktörler incelendiğinde, en güçlü ilişki "İş Yükü Teması" (özellikle duygusal zorlanma,
@@ -592,11 +823,13 @@ export default function Report() {
 
             <h3 className="text-lg font-semibold mb-4 mt-6 text-foreground">4. Değerlendirme</h3>
             
-            <p className="text-muted-foreground leading-relaxed">
-              Bu bulgu, sorunun sadece "iş fazlalığı" olmadığını göstermektedir. Özellikle İmar, Fen İşleri ve Veteriner İşleri gibi
-              müdürlüklerin puanları, işin doğası gereği yaşanan "duygusal zorlanma ve zor vatandaşlarla iletişim" boyutunun, psikolojik sağlık
-              üzerinde doğrudan bir etkiye sahip olduğunu ortaya koymaktadır.
-            </p>
+            <div className="bg-warning/5 p-4 rounded-lg border-l-4 border-l-warning">
+              <p className="text-foreground leading-relaxed">
+                Bu bulgu, sorunun sadece "iş fazlalığı" olmadığını göstermektedir. Özellikle İmar, Fen İşleri ve Veteriner İşleri gibi
+                müdürlüklerin puanları, işin doğası gereği yaşanan "duygusal zorlanma ve zor vatandaşlarla iletişim" boyutunun, psikolojik sağlık
+                üzerinde doğrudan bir etkiye sahip olduğunu ortaya koymaktadır.
+              </p>
+            </div>
           </ContentSection>
         </div>
 
@@ -608,12 +841,15 @@ export default function Report() {
           />
           
           <ContentSection>
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Sayısal Teşhis (Belediye Geneli)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground flex items-center gap-2">
+              <Cigarette className="w-5 h-5 text-destructive" />
+              1. Sayısal Teşhis (Belediye Geneli):
+            </h3>
             
-            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
-              <p className="text-foreground leading-relaxed">
-                1251 geçerli katılımcının 572'si (%45.7) sigara kullandığını belirtmiştir.
-              </p>
+            <div className="bg-destructive/10 border-l-4 border-l-destructive p-8 rounded-lg mb-6 text-center">
+              <div className="text-5xl font-bold text-destructive mb-2">572 Kişi</div>
+              <div className="text-3xl font-bold text-destructive mb-3">%45.7</div>
+              <div className="text-sm text-muted-foreground">1251 geçerli katılımcının sigara kullandığını belirtti</div>
             </div>
 
             <h3 className="text-lg font-semibold mb-4 text-foreground">2. Müdürlük Vurgusu (İş Yükü ve Stres Korelasyonu)</h3>
@@ -625,21 +861,23 @@ export default function Report() {
 
             <DataTable columns={smokingTableColumns} data={smokingTableData} />
 
-            <p className="text-muted-foreground text-sm mt-4 italic">
+            <p className="text-muted-foreground text-sm mt-4 italic mb-6">
               (Not: Tablo, sigara kullanım oranına göre en yüksekten düşüğe doğru sıralanmıştır.)
             </p>
 
-            <h3 className="text-lg font-semibold mb-4 mt-6 text-foreground">3. Değerlendirme</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground">3. Değerlendirme</h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               Bu tablo, yüksek sigara kullanım oranlarının (%45.7) belediye genelinde bir sağlık sorunu olduğunu göstermektedir.
             </p>
 
-            <p className="text-muted-foreground leading-relaxed">
-              Daha da önemlisi, Fen İşleri (106), Veteriner İşleri (127) ve Temizlik İşleri (126) gibi birimlerde görülen "Yüksek Stres +
-              Yüksek İş Yükü + Yüksek Sigara Kullanımı" ilişkisi, bu birimlerde tütün kullanımının, iş kaynaklı psikolojik zorluklarla başa çıkma
-              mekanizması olabileceğini güçlü bir şekilde göstermektedir.
-            </p>
+            <div className="bg-destructive/5 p-4 rounded-lg border-l-4 border-l-destructive">
+              <p className="text-foreground leading-relaxed">
+                Daha da önemlisi, Fen İşleri (106), Veteriner İşleri (127) ve Temizlik İşleri (126) gibi birimlerde görülen <strong>"Yüksek Stres +
+                Yüksek İş Yükü + Yüksek Sigara Kullanımı"</strong> ilişkisi, bu birimlerde tütün kullanımının, iş kaynaklı psikolojik zorluklarla başa çıkma
+                mekanizması olabileceğini güçlü bir şekilde göstermektedir.
+              </p>
+            </div>
           </ContentSection>
         </div>
 
@@ -651,29 +889,42 @@ export default function Report() {
           />
           
           <ContentSection>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Bu analiz, personelin kurumsal iletişim kanallarıyla ne kadar entegre olduğunu veya "eksikliği görmek" amacıyla "ne kadar
-              kopuk" olduğunu göstermektedir.
-            </p>
+            <div className="flex items-center gap-2 mb-6">
+              <Share2 className="w-6 h-6 text-primary" />
+              <p className="text-muted-foreground leading-relaxed">
+                Bu analiz, personelin kurumsal iletişim kanallarıyla ne kadar entegre olduğunu veya "eksikliği görmek" amacıyla "ne kadar
+                kopuk" olduğunu göstermektedir.
+              </p>
+            </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Sayısal Teşhis (Belediye Geneli)</h3>
+            <h3 className="text-lg font-semibold mb-4 text-foreground">1. Sayısal Teşhis (Belediye Geneli):</h3>
             
             <p className="text-muted-foreground leading-relaxed mb-4">
               1251 geçerli katılımcının:
             </p>
 
-            <ul className="space-y-2 mb-4 ml-6">
-              <li className="text-muted-foreground leading-relaxed">
-                %16.4'ü (205 kişi) hiçbir "Belediye" hesabını (Instagram, Twitter/X, Facebook, Nextsosyal) takip etmemektedir.
-              </li>
-              <li className="text-muted-foreground leading-relaxed">
-                %18.3'ü (229 kişi) hiçbir "Başkan" hesabını (Instagram, Twitter/X, Facebook, Nextsosyal) takip etmemektedir.
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg">
+                <div className="text-4xl font-bold text-warning mb-2">%16.4</div>
+                <div className="text-2xl font-bold text-warning mb-3">205 Kişi</div>
+                <div className="text-sm text-muted-foreground">Hiçbir "Belediye" hesabını takip etmiyor</div>
+                <div className="text-xs text-muted-foreground mt-2">(Instagram, Twitter/X, Facebook, Nextsosyal)</div>
+              </div>
+              <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg">
+                <div className="text-4xl font-bold text-warning mb-2">%18.3</div>
+                <div className="text-2xl font-bold text-warning mb-3">229 Kişi</div>
+                <div className="text-sm text-muted-foreground">Hiçbir "Başkan" hesabını takip etmiyor</div>
+                <div className="text-xs text-muted-foreground mt-2">(Instagram, Twitter/X, Facebook, Nextsosyal)</div>
+              </div>
+            </div>
 
-            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6">
+            <div className="bg-warning/10 border-l-4 border-l-warning p-6 rounded-lg mb-6 text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <AlertTriangle className="w-6 h-6 text-warning" />
+                <div className="font-semibold text-foreground text-lg">Kritik Bulgu</div>
+              </div>
               <p className="text-foreground leading-relaxed">
-                Bu, yaklaşık her 5 çalışandan 1'inin ana iletişim kanallarının tamamen dışında olduğunu göstermektedir.
+                Yaklaşık her 5 çalışandan 1'i ana iletişim kanallarının tamamen dışında
               </p>
             </div>
 
@@ -688,16 +939,17 @@ export default function Report() {
 
             <h3 className="text-lg font-semibold mb-4 mt-6 text-foreground">3. Sentez ve Değerlendirme</h3>
             
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              İletişim kopukluğunun en yüksek olduğu iki birimin (Temizlik İşleri ve Fen İşleri) olması tesadüfi değildir. Bu iki müdürlük, aynı
-              zamanda "BÖLÜM 3"te en yüksek iş yüküne ve "BÖLÜM 6"da en yüksek psikolojik strese sahip olarak tespit edilen
-              müdürlüklerdir.
-            </p>
-
-            <p className="text-muted-foreground leading-relaxed">
-              Bu durum, en fazla operasyonel zorluk yaşayan bu iki "Ana Bina Dışı" saha biriminin, aynı zamanda kurumsal bütünlükten ve
-              ana iletişim kanalından en uzak gruplar olduğunu göstermektedir.
-            </p>
+            <div className="bg-destructive/5 p-4 rounded-lg border-l-4 border-l-destructive mb-4">
+              <p className="text-foreground leading-relaxed mb-3">
+                İletişim kopukluğunun en yüksek olduğu iki birimin (Temizlik İşleri ve Fen İşleri) olması tesadüfi değildir. Bu iki müdürlük, aynı
+                zamanda "BÖLÜM 3"te en yüksek iş yüküne ve "BÖLÜM 6"da en yüksek psikolojik strese sahip olarak tespit edilen
+                müdürlüklerdir.
+              </p>
+              <p className="text-foreground leading-relaxed">
+                Bu durum, en fazla operasyonel zorluk yaşayan bu iki "Ana Bina Dışı" saha biriminin, aynı zamanda kurumsal bütünlükten ve
+                ana iletişim kanalından en uzak gruplar olduğunu göstermektedir.
+              </p>
+            </div>
           </ContentSection>
         </div>
 
