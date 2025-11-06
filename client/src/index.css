@@ -374,18 +374,21 @@
     break-before: auto !important;
   }
 
-  /* Prevent breaks inside important elements */
-  .avoid-break-inside,
-  table,
-  .grid,
-  .border-l-4,
-  .rounded-lg {
+  /* Prevent breaks inside critical elements only */
+  table {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
   /* Keep table rows together */
   tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Protect specific important content blocks - be selective */
+  .border-l-4.p-6,
+  .border-l-4.p-5 {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -453,34 +456,32 @@
     break-inside: avoid !important;
   }
 
-  /* Keep large content blocks together */
-  .mb-12,
-  .mb-8,
-  section {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
   /* Orphan/widow control */
   p {
-    orphans: 3;
-    widows: 3;
+    orphans: 2;
+    widows: 2;
   }
 
-  /* Additional controls for specific elements */
-  .bg-warning,
-  .bg-danger,
-  .bg-primary,
-  .border-l-4 {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  /* Keep title + immediate content together */
-  h2 + *,
-  h3 + *,
-  h4 + * {
+  /* Keep title + immediate next element together */
+  h2 + p,
+  h2 + div,
+  h3 + p,
+  h3 + div,
+  h4 + p,
+  h4 + div {
     page-break-before: avoid !important;
     break-before: avoid !important;
+  }
+
+  /* Allow natural flow but protect critical visual elements */
+  .grid.gap-6,
+  .grid.gap-4 {
+    page-break-inside: auto !important;
+  }
+
+  /* Only protect small stat cards and score displays */
+  .text-5xl,
+  .text-3xl.font-bold {
+    page-break-after: avoid !important;
   }
 }
