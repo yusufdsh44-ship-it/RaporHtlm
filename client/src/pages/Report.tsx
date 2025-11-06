@@ -610,6 +610,152 @@ export default function Report() {
               </p>
             </div>
 
+            <h4 className="font-semibold text-foreground mb-4 mt-8">Platform Bazlı Takip Oranları</h4>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+              {/* Belediye Hesapları */}
+              <div>
+                <h5 className="text-lg font-semibold text-foreground mb-4">Belediye Hesapları Genel Durum</h5>
+                
+                <div className="space-y-4">
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">📷</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Instagram</div>
+                        <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#E4405F]">80.9%</div>
+                      <div className="text-sm text-muted-foreground">1014 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#1DA1F2] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">🐦</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Twitter</div>
+                        <div className="text-sm text-muted-foreground">@ArnavutkoyBel</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#1DA1F2]">31.0%</div>
+                      <div className="text-sm text-muted-foreground">389 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#4267B2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#4267B2] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">f</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Facebook</div>
+                        <div className="text-sm text-muted-foreground">@Arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#4267B2]">42.8%</div>
+                      <div className="text-sm text-muted-foreground">537 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#7C3AED]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">⏰</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">NextSosyal</div>
+                        <div className="text-sm text-muted-foreground">@arnavutkoybelediyesi</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#7C3AED]">17.8%</div>
+                      <div className="text-sm text-muted-foreground">223 kişi takip ediyor</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Başkan Hesapları */}
+              <div>
+                <h5 className="text-lg font-semibold text-foreground mb-4">Başkan Hesapları Genel Durum</h5>
+                
+                <div className="space-y-4">
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">📷</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Instagram</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#E4405F]">76.9%</div>
+                      <div className="text-sm text-muted-foreground">964 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#1DA1F2] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">🐦</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Twitter</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#1DA1F2]">29.3%</div>
+                      <div className="text-sm text-muted-foreground">367 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#4267B2]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#4267B2] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">f</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">Facebook</div>
+                        <div className="text-sm text-muted-foreground">@mcandaroglutr</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#4267B2]">39.6%</div>
+                      <div className="text-sm text-muted-foreground">497 kişi takip ediyor</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-5 rounded-lg border-l-4 border-l-[#7C3AED]">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">⏰</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">NextSosyal</div>
+                        <div className="text-sm text-muted-foreground">@mustafa_candaroglu</div>
+                      </div>
+                    </div>
+                    <div className="flex items-end justify-between">
+                      <div className="text-4xl font-bold text-[#7C3AED]">17.5%</div>
+                      <div className="text-sm text-muted-foreground">219 kişi takip ediyor</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <h4 className="font-semibold text-foreground mb-3">Müdürlük Bazlı Takip Oranları (En Düşük 5)</h4>
             <p className="text-muted-foreground mb-4 leading-relaxed">
               Bu iletişim kopukluğu tüm birimlere eşit yayılmamıştır. Özellikle, en yüksek iş yükü, en kötü fiziksel koşullar ve en yüksek stres seviyelerine sahip olan Temizlik İşleri ve Fen İşleri Müdürlüklerinin aynı zamanda kurumsal iletişim kanallarından en kopuk birimler olması, bu müdürlüklerdeki sorunların bir <strong>'izolasyon döngüsüne'</strong> dönüştüğünü göstermektedir.
