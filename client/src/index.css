@@ -326,3 +326,134 @@
     inset: -1px;
   }
 }
+
+/* Print Styles - A4 Portrait Optimization */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Remove screen-only elements */
+  .no-print,
+  button[data-testid="button-print"] {
+    display: none !important;
+  }
+
+  /* Expand containers to full width */
+  .max-w-6xl {
+    max-width: 100% !important;
+  }
+
+  /* Reduce vertical spacing for continuous flow */
+  .py-8 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .mb-12 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 1rem !important;
+  }
+
+  .mb-6 {
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Remove forced page breaks */
+  .print-break-before {
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  /* Prevent breaks inside important elements */
+  .avoid-break-inside,
+  table,
+  .grid,
+  .border-l-4,
+  .rounded-lg {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Keep table rows together */
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Slightly reduce font sizes for better fit */
+  h1 {
+    font-size: 1.75rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  h3 {
+    font-size: 1.1rem !important;
+  }
+
+  /* Optimize spacing in cards and sections */
+  .p-6 {
+    padding: 0.75rem !important;
+  }
+
+  .p-5 {
+    padding: 0.625rem !important;
+  }
+
+  .p-4 {
+    padding: 0.5rem !important;
+  }
+
+  /* Ensure colors print properly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Remove shadows for cleaner print */
+  .shadow,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Optimize grid layouts */
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* Make text slightly smaller for better fit */
+  .text-base {
+    font-size: 0.875rem !important;
+  }
+
+  .text-sm {
+    font-size: 0.8rem !important;
+  }
+
+  /* Keep section titles together with content */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Orphan/widow control */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}
