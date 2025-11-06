@@ -6,8 +6,8 @@ interface SectionTitleProps {
 
 export default function SectionTitle({ number, title, subtitle }: SectionTitleProps) {
   return (
-    <div className="mb-6">
-      <div className="flex items-baseline gap-3">
+    <div className="mb-6 section-title-wrapper">
+      <div className="flex items-baseline gap-3 keep-together">
         {number && (
           <span className="text-4xl font-bold text-primary">{number}</span>
         )}
