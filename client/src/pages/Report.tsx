@@ -574,7 +574,7 @@ export default function Report() {
         </div>
 
         {/* Section 6: Social Media */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="6"
             title="Kurumsal İletişim (Sosyal Medya)"
@@ -620,7 +620,7 @@ export default function Report() {
         </div>
 
         {/* Section 7: Conclusion */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="7"
             title="Genel Değerlendirme ve Sonuç"
