@@ -421,7 +421,7 @@ export default function Report() {
                     Analizler, personelin psikolojik sağlığını etkileyen en güçlü ilişkinin <strong>"İş Yükü Teması"</strong> ile olduğunu göstermektedir. Bu tema, sadece iş fazlalığını değil, aynı zamanda "duygusal zorlanma" ve "zor vatandaşlarla iletişim" gibi kritik faktörleri de içermektedir. Aşağıdaki tablo, en yüksek psikolojik risk altındaki müdürlüklerin, aynı zamanda en yüksek iş yüküne maruz kalan müdürlükler olduğunu kanıtlamaktadır:
                   </p>
 
-                  <div className="overflow-x-auto rounded-lg border border-border">
+                  <div className="overflow-x-auto rounded-lg border border-border table-wrapper-protected">
                     <table className="w-full" data-testid="table-mental-health">
                       <thead className="bg-muted">
                         <tr>
@@ -508,7 +508,7 @@ export default function Report() {
                     Yüksek sigara kullanım oranlarının, iş kaynaklı psikolojik zorluklarla bir başa çıkma mekanizması olabileceği güçlü bir hipotez olarak öne çıkmaktadır. Veriler, sigara kullanımının en yüksek olduğu müdürlüklerin, aynı zamanda en yüksek iş yükü ve strese sahip birimlerle örtüştüğünü göstermektedir:
                   </p>
 
-                  <div className="overflow-x-auto rounded-lg border border-border">
+                  <div className="overflow-x-auto rounded-lg border border-border table-wrapper-protected">
                     <table className="w-full" data-testid="table-smoking">
                       <thead className="bg-muted">
                         <tr>

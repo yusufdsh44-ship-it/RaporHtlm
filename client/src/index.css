@@ -382,22 +382,38 @@
     break-before: auto !important;
   }
 
-  /* Protect tables completely - never break */
-  table {
+  /* CRITICAL: Protect tables completely - NEVER BREAK UNDER ANY CIRCUMSTANCES */
+  
+  /* Table wrapper protection - highest priority */
+  .table-wrapper-protected {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    display: block !important;
+  }
+
+  /* Table element protection */
+  table,
+  .table-protected {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-before: auto !important;
     page-break-after: auto !important;
+    display: table !important;
   }
 
-  /* Protect table wrappers */
+  /* Generic overflow wrappers */
   .overflow-x-auto {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
-  /* Keep table rows together */
+  /* Keep every part of table together */
   tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  td, th {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -406,15 +422,23 @@
   thead {
     page-break-after: avoid !important;
     break-after: avoid !important;
+    display: table-header-group !important;
   }
 
   tbody {
     page-break-before: avoid !important;
     break-before: avoid !important;
+    display: table-row-group !important;
   }
 
   /* Protect elements with data-testid="table-*" */
   [data-testid^="table-"] {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Parent div of tables */
+  .border.rounded-lg:has(table) {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
