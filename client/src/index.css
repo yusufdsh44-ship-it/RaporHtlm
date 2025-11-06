@@ -374,6 +374,12 @@
     break-before: auto !important;
   }
 
+  /* Force page break before specific sections */
+  .force-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
   /* Prevent breaks inside critical elements only */
   .avoid-break-inside,
   table {

@@ -574,7 +574,7 @@ export default function Report() {
         </div>
 
         {/* Section 6: Social Media */}
-        <div className="mb-12 avoid-break-inside">
+        <div className="mb-12 avoid-break-inside force-page-break">
           <SectionTitle
             number="6"
             title="Kurumsal İletişim (Sosyal Medya)"
