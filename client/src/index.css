@@ -331,7 +331,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 10mm;
+    margin: 8mm 7mm;
   }
 
   body {
@@ -352,20 +352,37 @@
 
   /* Reduce vertical spacing for continuous flow */
   .py-8 {
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
   }
 
   .mb-12 {
-    margin-bottom: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
   }
 
   .mb-8 {
-    margin-bottom: 1rem !important;
+    margin-bottom: 0.6rem !important;
   }
 
   .mb-6 {
-    margin-bottom: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .mb-4 {
+    margin-bottom: 0.4rem !important;
+  }
+
+  .mb-3 {
+    margin-bottom: 0.3rem !important;
+  }
+
+  .mt-6 {
+    margin-top: 0.5rem !important;
+  }
+
+  .my-8 {
+    margin-top: 0.6rem !important;
+    margin-bottom: 0.6rem !important;
   }
 
   /* Remove forced page breaks */
@@ -382,13 +399,23 @@
 
   /* Prevent breaks inside critical elements only */
   .avoid-break-inside,
-  table {
+  table,
+  tbody,
+  thead {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
-  /* Keep table rows together */
-  tr {
+  /* Keep table structure together */
+  tr,
+  td,
+  th {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Ensure tables stay together as a unit */
+  .overflow-x-auto {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -402,41 +429,74 @@
     break-inside: avoid !important;
   }
 
-  /* Make social media cards more compact for print */
-  .space-y-3 > * + *,
-  .space-y-2 > * + * {
+  /* Make all spacing more compact for print */
+  .space-y-6 > * + * {
     margin-top: 0.4rem !important;
   }
+
+  .space-y-4 > * + * {
+    margin-top: 0.35rem !important;
+  }
+
+  .space-y-3 > * + *,
+  .space-y-2 > * + * {
+    margin-top: 0.3rem !important;
+  }
   
-  .grid.gap-6,
+  .grid.gap-6 {
+    gap: 0.5rem !important;
+  }
+
   .grid.gap-4 {
-    gap: 0.75rem !important;
+    gap: 0.4rem !important;
   }
 
   /* Slightly reduce font sizes for better fit */
   h1 {
     font-size: 1.75rem !important;
+    margin-bottom: 0.4rem !important;
   }
 
   h2 {
     font-size: 1.25rem !important;
+    margin-bottom: 0.35rem !important;
   }
 
   h3 {
     font-size: 1.1rem !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  h4, h5 {
+    margin-bottom: 0.25rem !important;
   }
 
   /* Optimize spacing in cards and sections */
   .p-6 {
-    padding: 0.75rem !important;
+    padding: 0.5rem !important;
   }
 
   .p-5 {
-    padding: 0.625rem !important;
+    padding: 0.45rem !important;
   }
 
   .p-4 {
-    padding: 0.5rem !important;
+    padding: 0.4rem !important;
+  }
+
+  .p-3 {
+    padding: 0.3rem !important;
+  }
+
+  /* Reduce padding in specific elements */
+  .px-4 {
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+  }
+
+  .py-3 {
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
   }
 
   /* Ensure colors print properly */
@@ -462,10 +522,26 @@
   /* Make text slightly smaller for better fit */
   .text-base {
     font-size: 0.875rem !important;
+    line-height: 1.4 !important;
   }
 
   .text-sm {
     font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .text-xs {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Optimize paragraph line height */
+  p {
+    line-height: 1.45 !important;
+  }
+
+  .leading-relaxed {
+    line-height: 1.45 !important;
   }
 
   /* Keep section titles together with content */
@@ -474,6 +550,7 @@
     break-after: avoid !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+    line-height: 1.3 !important;
   }
 
   /* Orphan/widow control */
