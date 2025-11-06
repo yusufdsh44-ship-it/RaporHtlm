@@ -33,7 +33,7 @@ export default function Report() {
     { mudurلuk: "Fen İşleri", belediye: "76.3%", baskan: "57.6%", _highlight: "danger" as const },
     { mudurلuk: "İşletme ve İştirakler", belediye: "75.0%", baskan: "75.0%", _highlight: "warning" as const },
     { mudurلuk: "Kültür İşleri", belediye: "75.6%", baskan: "73.2%", _highlight: "warning" as const },
-    { mudurلuk: "İmar ve Şehircilik", belediye: "76.2%", baskan: "73.8%", _highlight: "warning" as const },
+    { mudurلuk: "İmar ve Şehircilik", belediye: "76.2%", baskan: "73.8%", _highlight: "danger" as const },
   ];
 
   return (
@@ -975,7 +975,7 @@ export default function Report() {
 
             <h4 className="font-semibold text-foreground mb-3">Müdürlük Bazlı Takip Oranları (En Düşük 5)</h4>
             <p className="text-muted-foreground mb-4 leading-relaxed">
-              Bu iletişim kopukluğu tüm birimlere eşit yayılmamıştır. Özellikle, en yüksek iş yükü, en kötü fiziksel koşullar ve en yüksek stres seviyelerine sahip olan Temizlik İşleri ve Fen İşleri Müdürlüklerinin aynı zamanda kurumsal iletişim kanallarından en kopuk birimler olması, bu müdürlüklerdeki sorunların bir <strong>'izolasyon döngüsüne'</strong> dönüştüğünü göstermektedir.
+              Bu iletişim kopukluğu tüm birimlere eşit yayılmamıştır. Özellikle, en yüksek iş yükü, en kötü fiziksel koşullar ve en yüksek stres seviyelerine sahip olan Temizlik İşleri, Fen İşleri ve İmar ve Şehircilik Müdürlüklerinin aynı zamanda kurumsal iletişim kanallarından en kopuk birimler olması, bu müdürlüklerdeki sorunların bir <strong>'izolasyon döngüsüne'</strong> dönüştüğünü göstermektedir.
             </p>
 
             <DataTable columns={socialMediaTableColumns} data={socialMediaTableData} />
