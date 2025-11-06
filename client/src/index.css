@@ -384,63 +384,63 @@
 
   /* CRITICAL: Protect tables completely - NEVER BREAK UNDER ANY CIRCUMSTANCES */
   
-  /* Table wrapper protection - highest priority */
-  .table-wrapper-protected {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
+  /* CRITICAL FIX: Remove overflow context that blocks page-break rules */
+  .table-wrapper-protected,
+  .overflow-x-auto {
+    overflow: visible !important;
     display: block !important;
+    width: 100% !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
   }
 
   /* Table element protection */
   table,
   .table-protected {
+    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    break-inside: avoid !important;
     page-break-before: auto !important;
     page-break-after: auto !important;
     display: table !important;
-  }
-
-  /* Generic overflow wrappers */
-  .overflow-x-auto {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
+    width: 100% !important;
   }
 
   /* Keep every part of table together */
   tr {
+    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    break-inside: avoid !important;
   }
 
   td, th {
+    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    break-inside: avoid !important;
   }
 
   /* Keep table headers with content */
   thead {
+    break-after: avoid-page !important;
     page-break-after: avoid !important;
-    break-after: avoid !important;
     display: table-header-group !important;
   }
 
   tbody {
+    break-before: avoid-page !important;
     page-break-before: avoid !important;
-    break-before: avoid !important;
     display: table-row-group !important;
   }
 
   /* Protect elements with data-testid="table-*" */
   [data-testid^="table-"] {
+    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    break-inside: avoid !important;
+    overflow: visible !important;
   }
 
-  /* Parent div of tables */
+  /* Parent div of tables - remove overflow context */
   .border.rounded-lg:has(table) {
+    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    break-inside: avoid !important;
+    overflow: visible !important;
   }
 
   /* Allow all other content to break naturally */
