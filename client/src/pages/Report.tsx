@@ -95,7 +95,7 @@ export default function Report() {
         </div>
 
         {/* Section 1: Methodology */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="1"
             title="Metodoloji, Kapsam ve Veri Güvenirliği"
@@ -139,7 +139,7 @@ export default function Report() {
         </div>
 
         {/* Section 2: Strengths */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="2"
             title="Genel Bakış: Kurumsal Bağlılık ve Güçlü Yönlerimiz"
@@ -203,7 +203,7 @@ export default function Report() {
         </div>
 
         {/* Section 3: Priority Development Areas */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="3"
             title="Öncelikli Gelişim Alanları"
@@ -376,7 +376,7 @@ export default function Report() {
         </div>
 
         {/* Section 5: Well-being */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="5"
             title="Çalışan İyi Oluşu: Bütünsel Bir Yaklaşım"
@@ -574,7 +574,7 @@ export default function Report() {
         </div>
 
         {/* Section 6: Social Media */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="6"
             title="Kurumsal İletişim (Sosyal Medya)"
@@ -620,7 +620,7 @@ export default function Report() {
         </div>
 
         {/* Section 7: Conclusion */}
-        <div className="mb-12">
+        <div className="mb-12 avoid-break-inside">
           <SectionTitle
             number="7"
             title="Genel Değerlendirme ve Sonuç"

@@ -449,11 +449,38 @@
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid !important;
     break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Keep large content blocks together */
+  .mb-12,
+  .mb-8,
+  section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
   /* Orphan/widow control */
   p {
     orphans: 3;
     widows: 3;
+  }
+
+  /* Additional controls for specific elements */
+  .bg-warning,
+  .bg-danger,
+  .bg-primary,
+  .border-l-4 {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Keep title + immediate content together */
+  h2 + *,
+  h3 + *,
+  h4 + * {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
   }
 }
