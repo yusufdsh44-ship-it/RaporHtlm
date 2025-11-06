@@ -23,8 +23,8 @@ export default function DataTable({ columns, data }: DataTableProps) {
   };
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border table-wrapper-protected">
-      <table className="w-full table-protected" data-testid="table-data">
+    <div className="overflow-x-auto rounded-lg border border-border">
+      <table className="w-full" data-testid="table-data">
         <thead className="bg-muted">
           <tr>
             {columns.map((col, idx) => (

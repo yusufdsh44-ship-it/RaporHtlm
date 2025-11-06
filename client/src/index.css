@@ -350,30 +350,22 @@
     max-width: 100% !important;
   }
 
-  /* Reduce vertical spacing for continuous flow - balanced */
+  /* Reduce vertical spacing for continuous flow */
   .py-8 {
-    padding-top: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
   }
 
   .mb-12 {
-    margin-bottom: 1rem !important;
+    margin-bottom: 1.5rem !important;
   }
 
   .mb-8 {
-    margin-bottom: 0.75rem !important;
+    margin-bottom: 1rem !important;
   }
 
   .mb-6 {
-    margin-bottom: 0.5rem !important;
-  }
-
-  .mb-4 {
-    margin-bottom: 0.375rem !important;
-  }
-
-  .mb-3 {
-    margin-bottom: 0.25rem !important;
+    margin-bottom: 0.75rem !important;
   }
 
   /* Remove forced page breaks */
@@ -382,68 +374,24 @@
     break-before: auto !important;
   }
 
-  /* CRITICAL: Protect tables completely - NEVER BREAK UNDER ANY CIRCUMSTANCES */
-  
-  /* CRITICAL FIX: Remove overflow context that blocks page-break rules */
-  .table-wrapper-protected,
-  .overflow-x-auto {
-    overflow: visible !important;
-    display: block !important;
-    width: 100% !important;
-    break-inside: avoid-page !important;
+  /* Prevent breaks inside critical elements only */
+  table {
     page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
-  /* Table element protection */
-  table,
-  .table-protected {
-    break-inside: avoid-page !important;
-    page-break-inside: avoid !important;
-    page-break-before: auto !important;
-    page-break-after: auto !important;
-    display: table !important;
-    width: 100% !important;
-  }
-
-  /* Keep every part of table together */
+  /* Keep table rows together */
   tr {
-    break-inside: avoid-page !important;
     page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
-  td, th {
-    break-inside: avoid-page !important;
+  /* Protect specific important content blocks - be selective */
+  .border-l-4.p-6,
+  .border-l-4.p-5 {
     page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
-
-  /* Keep table headers with content */
-  thead {
-    break-after: avoid-page !important;
-    page-break-after: avoid !important;
-    display: table-header-group !important;
-  }
-
-  tbody {
-    break-before: avoid-page !important;
-    page-break-before: avoid !important;
-    display: table-row-group !important;
-  }
-
-  /* Protect elements with data-testid="table-*" */
-  [data-testid^="table-"] {
-    break-inside: avoid-page !important;
-    page-break-inside: avoid !important;
-    overflow: visible !important;
-  }
-
-  /* Parent div of tables - remove overflow context */
-  .border.rounded-lg:has(table) {
-    break-inside: avoid-page !important;
-    page-break-inside: avoid !important;
-    overflow: visible !important;
-  }
-
-  /* Allow all other content to break naturally */
 
   /* Slightly reduce font sizes for better fit */
   h1 {
@@ -458,41 +406,17 @@
     font-size: 1.1rem !important;
   }
 
-  /* Optimize spacing in cards and sections - balanced */
+  /* Optimize spacing in cards and sections */
   .p-6 {
-    padding: 0.625rem !important;
-  }
-
-  .p-5 {
-    padding: 0.5rem !important;
-  }
-
-  .p-4 {
-    padding: 0.4rem !important;
-  }
-
-  .p-8 {
     padding: 0.75rem !important;
   }
 
-  .px-4 {
-    padding-left: 0.4rem !important;
-    padding-right: 0.4rem !important;
+  .p-5 {
+    padding: 0.625rem !important;
   }
 
-  .py-3 {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
-  }
-
-  .py-4 {
-    padding-top: 0.375rem !important;
-    padding-bottom: 0.375rem !important;
-  }
-
-  .py-12 {
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
+  .p-4 {
+    padding: 0.5rem !important;
   }
 
   /* Ensure colors print properly */
@@ -515,32 +439,6 @@
     grid-template-columns: repeat(3, 1fr) !important;
   }
 
-  /* Reduce gaps between grid items - balanced */
-  .gap-6 {
-    gap: 0.5rem !important;
-  }
-
-  .gap-4 {
-    gap: 0.375rem !important;
-  }
-
-  .gap-3 {
-    gap: 0.25rem !important;
-  }
-
-  /* Reduce space in lists */
-  .space-y-6 > * + * {
-    margin-top: 0.5rem !important;
-  }
-
-  .space-y-4 > * + * {
-    margin-top: 0.375rem !important;
-  }
-
-  .space-y-2 > * + * {
-    margin-top: 0.25rem !important;
-  }
-
   /* Make text slightly smaller for better fit */
   .text-base {
     font-size: 0.875rem !important;
@@ -550,28 +448,12 @@
     font-size: 0.8rem !important;
   }
 
-  /* Heading protection - prevent splitting and orphans */
+  /* Keep section titles together with content */
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid !important;
     break-after: avoid !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-  }
-
-  /* Section title wrapper - keep entire title block together */
-  .section-title-wrapper {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    page-break-after: avoid !important;
-    break-after: avoid !important;
-  }
-
-  /* Keep title number and text together */
-  .keep-together {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    display: inline-block !important;
-    width: 100% !important;
   }
 
   /* Orphan/widow control */
@@ -580,9 +462,26 @@
     widows: 2;
   }
 
-  /* Ensure title + first paragraph stay together */
-  .section-title-wrapper + * {
+  /* Keep title + immediate next element together */
+  h2 + p,
+  h2 + div,
+  h3 + p,
+  h3 + div,
+  h4 + p,
+  h4 + div {
     page-break-before: avoid !important;
     break-before: avoid !important;
+  }
+
+  /* Allow natural flow but protect critical visual elements */
+  .grid.gap-6,
+  .grid.gap-4 {
+    page-break-inside: auto !important;
+  }
+
+  /* Only protect small stat cards and score displays */
+  .text-5xl,
+  .text-3xl.font-bold {
+    page-break-after: avoid !important;
   }
 }
