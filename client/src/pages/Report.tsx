@@ -610,16 +610,16 @@ export default function Report() {
               </p>
             </div>
 
-            <h4 className="font-semibold text-foreground mb-4 mt-8">Platform Bazlı Takip Oranları</h4>
+            <h4 className="font-semibold text-foreground mb-3 mt-6">Platform Bazlı Takip Oranları</h4>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 avoid-break-inside">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6 avoid-break-inside">
               {/* Belediye Hesapları */}
               <div>
-                <h5 className="text-base font-semibold text-foreground mb-3">Belediye Hesapları Genel Durum</h5>
+                <h5 className="text-sm font-semibold text-foreground mb-2">Belediye Hesapları Genel Durum</h5>
                 
-                <div className="space-y-3">
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#E4405F]">
-                    <div className="flex items-center gap-2 mb-2">
+                <div className="space-y-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Instagram className="w-5 h-5 text-[#E4405F]" />
                       </div>
@@ -634,8 +634,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#1DA1F2]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <svg className="w-5 h-5 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
@@ -652,8 +652,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#1877F2]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#1877F2]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Facebook className="w-5 h-5 text-[#1877F2]" />
                       </div>
@@ -668,8 +668,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#6366F1]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#6366F1]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Clock className="w-5 h-5 text-[#6366F1]" />
                       </div>
@@ -688,11 +688,11 @@ export default function Report() {
 
               {/* Başkan Hesapları */}
               <div>
-                <h5 className="text-base font-semibold text-foreground mb-3">Başkan Hesapları Genel Durum</h5>
+                <h5 className="text-sm font-semibold text-foreground mb-2">Başkan Hesapları Genel Durum</h5>
                 
-                <div className="space-y-3">
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#E4405F]">
-                    <div className="flex items-center gap-2 mb-2">
+                <div className="space-y-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#E4405F]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Instagram className="w-5 h-5 text-[#E4405F]" />
                       </div>
@@ -707,8 +707,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#1DA1F2]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#1DA1F2]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <svg className="w-5 h-5 text-[#1DA1F2]" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
@@ -725,8 +725,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#1877F2]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#1877F2]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Facebook className="w-5 h-5 text-[#1877F2]" />
                       </div>
@@ -741,8 +741,8 @@ export default function Report() {
                     </div>
                   </div>
 
-                  <div className="bg-card p-4 rounded-lg border-l-4 border-l-[#6366F1]">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="bg-card p-3 rounded-lg border-l-4 border-l-[#6366F1]">
+                    <div className="flex items-center gap-2 mb-1">
                       <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm">
                         <Clock className="w-5 h-5 text-[#6366F1]" />
                       </div>

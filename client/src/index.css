@@ -395,9 +395,22 @@
 
   /* Protect specific important content blocks - be selective */
   .border-l-4.p-6,
-  .border-l-4.p-5 {
+  .border-l-4.p-5,
+  .border-l-4.p-4,
+  .border-l-4.p-3 {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+  }
+
+  /* Make social media cards more compact for print */
+  .space-y-3 > * + *,
+  .space-y-2 > * + * {
+    margin-top: 0.4rem !important;
+  }
+  
+  .grid.gap-6,
+  .grid.gap-4 {
+    gap: 0.75rem !important;
   }
 
   /* Slightly reduce font sizes for better fit */
