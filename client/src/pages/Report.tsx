@@ -639,7 +639,7 @@ export default function Report() {
         {/* Footer */}
         <div className="text-center text-sm text-muted-foreground py-8 border-t border-border">
           <p>Arnavutköy Belediyesi - Çalışan Memnuniyeti ve İyi Oluş Anketi Değerlendirmesi</p>
-          <p className="mt-2">© 2024 Tüm hakları saklıdır</p>
+          <p className="mt-2">İnsan Kaynakları ve Eğitim Müdürlüğü</p>
         </div>
       </div>
     </div>
